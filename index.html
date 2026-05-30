@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CabsOnline • Auckland</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1><i class="fas fa-taxi"></i> CabsOnline</h1>
+            <p>Smart Taxi Booking - Auckland</p>
+        </div>
+        <nav>
+            <button onclick="showPage('booking')"><i class="fas fa-car"></i> Book Taxi</button>
+            <button onclick="showPage('drivers')"><i class="fas fa-users"></i> Available Drivers</button>
+            <button onclick="showPage('history')"><i class="fas fa-history"></i> My Bookings</button>
+            <button onclick="showPage('admin')"><i class="fas fa-user-shield"></i> Admin</button>
+        </nav>
+    </header>
+
+    <!-- Booking Page -->
+    <div id="booking-page" class="page active">
+        <h2>Book Your Ride</h2>
+        <form id="bookingForm">
+            <div class="form-group"><label>Customer Name</label><input type="text" id="cname" required></div>
+            <div class="form-group"><label>Phone Number</label><input type="text" id="phone" required></div>
+            <div class="form-group"><label>Pick-up Date</label><input type="date" id="date" required></div>
+            <div class="form-group"><label>Pick-up Time</label><input type="time" id="time" required></div>
+            <button type="button" onclick="submitBooking()" class="btn-primary">Proceed to Payment</button>
+        </form>
+        <h3>Pick-up Location (Click or drag marker)</h3>
+        <div id="map" class="map-container"></div>
+    </div>
+
+    <!-- Drivers Page -->
+    <div id="drivers-page" class="page">
+        <h2>Available Drivers Nearby</h2>
+        <div id="drivers-list"></div>
+    </div>
+
+    <!-- History Page -->
+    <div id="history-page" class="page">
+        <h2>Booking History & Monitoring</h2>
+        <div id="history-list"></div>
+    </div>
+
+    <!-- Admin Page -->
+    <div id="admin-page" class="page">
+        <h2>Admin Panel</h2>
+        <iframe src="../assign/admin.html" width="100%" height="700px" frameborder="0"></iframe>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
